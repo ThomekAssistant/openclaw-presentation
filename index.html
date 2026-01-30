@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw - Présentation</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .slide {
+            position: absolute;
+            width: 90%;
+            max-width: 900px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+            pointer-events: none;
+        }
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .logo {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #ff6b9d, #4a9eff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        h2 {
+            font-size: 48px;
+            margin-bottom: 30px;
+            color: #4aff4a;
+        }
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .feature {
+            background: rgba(255,255,255,0.1);
+            padding: 20px 30px;
+            border-radius: 15px;
+            border: 2px solid rgba(255,255,255,0.2);
+            font-size: 24px;
+            backdrop-filter: blur(10px);
+            animation: float 3s ease-in-out infinite;
+        }
+        .feature:nth-child(2) { animation-delay: 0.2s; }
+        .feature:nth-child(3) { animation-delay: 0.4s; }
+        .feature:nth-child(4) { animation-delay: 0.6s; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .emoji {
+            font-size: 40px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .big-text {
+            font-size: 36px;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+        .highlight {
+            color: #ffd700;
+            font-weight: bold;
+        }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 40px;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 72px;
+            font-weight: bold;
+            color: #ff6b9d;
+        }
+        .stat-label {
+            font-size: 24px;
+            color: #aaa;
+        }
+        .code-block {
+            background: rgba(0,0,0,0.5);
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 20px;
+            margin: 20px 0;
+            text-align: left;
+            display: inline-block;
+        }
+        .footer {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 24px;
+            color: #666;
+        }
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b9d, #4a9eff);
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progress"></div>
+
+    <!-- Slide 1: Intro -->
+    <div class="slide active" data-duration="2000">
+        <div class="logo">🤖</div>
+        <h1>OpenClaw</h1>
+        <p class="big-text">Ton assistant IA personnel<br>dans le terminal</p>
+    </div>
+
+    <!-- Slide 2: Création de sites -->
+    <div class="slide" data-duration="2500">
+        <h2>🌐 Création Web</h2>
+        <div class="features">
+            <div class="feature">
+                <span class="emoji">🎨</span>
+                Sites vitrines
+            </div>
+            <div class="feature">
+                <span class="emoji">🎮</span>
+                Jeux navigateur
+            </div>
+            <div class="feature">
+                <span class="emoji">📱</span>
+                Apps mobiles
+            </div>
+            <div class="feature">
+                <span class="emoji">🚀</span>
+                Déploiement auto
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Automatisation -->
+    <div class="slide" data-duration="2500">
+        <h2>⚡ Automatisation</h2>
+        <p class="big-text">
+            <span class="highlight">GitHub</span> • <span class="highlight">Git</span> • <span class="highlight">CI/CD</span><br>
+            Scripts • Workflows • Déploiements
+        </p>
+        <div class="code-block">
+            git push → GitHub Pages → LIVE ! 🚀
+        </div>
+    </div>
+
+    <!-- Slide 4: Intégrations -->
+    <div class="slide" data-duration="2500">
+        <h2>🔗 Intégrations</h2>
+        <div class="features">
+            <div class="feature">
+                <span class="emoji">💬</span>
+                Telegram
+            </div>
+            <div class="feature">
+                <span class="emoji">📧</span>
+                Notifications
+            </div>
+            <div class="feature">
+                <span class="emoji">📊</span>
+                API externes
+            </div>
+            <div class="feature">
+                <span class="emoji">☁️</span>
+                Cloud
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Stats -->
+    <div class="slide" data-duration="2000">
+        <h2>📈 En chiffres</h2>
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">Possibilités</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Disponible</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">0€</div>
+                <div class="stat-label">Coût setup</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Outro -->
+    <div class="slide" data-duration="2500">
+        <div class="logo">🚀</div>
+        <h1>Crée. Déploie. Domine.</h1>
+        <p class="big-text">OpenClaw - Ton super-pouvoir digital</p>
+        <p class="footer">github.com/clawdbot/clawdbot</p>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progress');
+        let currentSlide = 0;
+        let totalTime = 0;
+        
+        // Calculer le temps total
+        slides.forEach((slide, index) => {
+            totalTime += parseInt(slide.dataset.duration);
+        });
+        
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            
+            // Mettre à jour la barre de progression
+            let elapsed = 0;
+            for (let i = 0; i < index; i++) {
+                elapsed += parseInt(slides[i].dataset.duration);
+            }
+            progressBar.style.width = (elapsed / totalTime * 100) + '%';
+        }
+        
+        function nextSlide() {
+            currentSlide++;
+            if (currentSlide >= slides.length) {
+                currentSlide = 0; // Loop
+            }
+            showSlide(currentSlide);
+            
+            setTimeout(nextSlide, parseInt(slides[currentSlide].dataset.duration));
+        }
+        
+        // Démarrer
+        setTimeout(nextSlide, parseInt(slides[0].dataset.duration));
+        
+        // Auto-loop après la fin
+        setInterval(() => {
+            location.reload();
+        }, totalTime + 1000);
+    </script>
+</body>
+</html>
